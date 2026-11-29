@@ -57,6 +57,8 @@ python -m yt_dlp --skip-download --write-auto-subs --sub-langs en-orig --sub-for
 python tools/transcripts.py
 ```
 
+Needs the private repo `alessiomartini/yt-transcripts` cloned next to this one (shared transcript core).
+
 `tools/transcripts.py` checks its own output (192 segments, lectures 1–22, parts numbered without
 gaps, Lecture 1 length = start of Lecture 2 in the original transcript) and lists missing captions.
 

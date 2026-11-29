@@ -45,6 +45,7 @@
 - Keep the pace (2026-10-15): `recall` box added to the preamble; applied to ch16 (recap of the gold-standard diagrams). Checked all 22 chapters: exercises are short (no pseudo-exam appendix needed) and the text rarely restates earlier lectures. Add RECALL boxes when new chapters recap old ones.
 
 ## Log
+- 2026-11-29: tools/transcripts.py imports the shared core from the private repo yt-transcripts (clone it next to this repo); regenerated outputs byte-identical.
 - 2026-11-21: 🤖 Docs cleanup: ROADMAP translated to English, stale status and duplicate items merged, README page size fixed to 31.5x18 cm (matches preamble.tex), CLAUDE.md condensed.
 - 2026-11-05: tight margins and 12pt: geometry 31.5x18 cm with 0.9 left, 0.4+header top, 1.5 bottom, columns 18.8 + 10 cm, page number in the one-line header (no footer). Rebuilt; content that ran below the page edge fixed (history boxes moved or `\Needspace`, `\clearpage`, `\allowdisplaybreaks`).
 - 2026-11-05: layout 16:9 (32x18 cm, PC screen), VS Code setup archived in `lecture-notes/archive/vscode/`, single build `python build.py`. Annotations read with `pdf-annotations.py` before the rebuild: none open in the current PDFs. Checked the full build: no content running off the page; four tall history boxes (right column) fixed with `\Needspace`/page break.

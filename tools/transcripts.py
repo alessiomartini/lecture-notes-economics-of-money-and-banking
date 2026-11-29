@@ -13,8 +13,12 @@ import glob
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(ROOT), 'yt-transcripts'))  # shared core (private repo alessiomartini/yt-transcripts)
+from transcripts_core import lines, words_json3
+
 MAT = os.path.join(ROOT, 'materials')
 LINE_SECONDS = 20
 
@@ -25,24 +29,8 @@ def mmss(ms):
 
 
 def caption_lines(path):
-    """json3 auto-captions -> [(start_ms, text)], words grouped in ~LINE_SECONDS chunks."""
-    words = []
-    for ev in json.load(open(path, encoding='utf8')).get('events', []):
-        for seg in ev.get('segs', []):
-            w = seg['utf8'].strip()
-            if w:
-                words.append((ev['tStartMs'] + seg.get('tOffsetMs', 0), w))
-    lines, start, buf = [], None, []
-    for t, w in words:
-        if start is None:
-            start = t
-        buf.append(w)
-        if t - start >= LINE_SECONDS * 1000:
-            lines.append((start, ' '.join(buf)))
-            start, buf = None, []
-    if buf:
-        lines.append((start, ' '.join(buf)))
-    return lines
+    """json3 auto-captions -> [(start_ms, text)], words grouped in ~LINE_SECONDS chunks (shared core, in ms)."""
+    return lines(words_json3(path, ms=True), LINE_SECONDS * 1000)
 
 
 def main():
