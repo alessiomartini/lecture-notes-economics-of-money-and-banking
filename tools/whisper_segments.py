@@ -7,22 +7,13 @@ from faster_whisper import WhisperModel
 ROOT = Path(__file__).resolve().parent.parent
 SEGS = {'dlaIO_35Vp8', 'mmgYLekyw3Y', 'MsJ1GOM33OU'}
 
-import av
-import numpy as np
-
-
-def decode(path):
-    """16 kHz mono float32 (the installed PyAV is older than faster-whisper's own decoder expects)."""
-    with av.open(str(path)) as c:
-        rs = av.AudioResampler(format='s16', layout='mono', rate=16000)
-        out = [f.to_ndarray() for fr in c.decode(audio=0) for f in rs.resample(fr)]
-    return np.concatenate(out, axis=1).flatten().astype(np.float32) / 32768.0
-
+import sys
+sys.path.insert(0, str(ROOT.parent / 'yt-transcripts'))  # shared core (private repo alessiomartini/yt-transcripts)
+from whisper_core import decode
 
 rows = {r['id']: r for r in csv.DictReader(open(ROOT / 'materials/videos.csv', encoding='utf-8'))}
 # L19.4: the ColumbiaLearn video duplicates L19.5; videos.csv now points to the re-upload
 # eZk9A6Pw10g (see OVERRIDE in tools/transcripts.py); run: python tools/whisper_segments.py eZk9A6Pw10g
-import sys
 if len(sys.argv) > 1:
     SEGS = set(sys.argv[1:])
 model = WhisperModel('small.en', device='cpu', compute_type='int8')
