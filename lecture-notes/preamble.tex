@@ -316,7 +316,7 @@
             \skip_horizontal:n { \textwidth + 6pt }
             \seq_map_inline:Nn \l__pn_labels_seq { \refstepcounter{pdfnote} \label[#5]{##1} }
             \pdfannot~width~14pt~height~14pt~depth~0pt
-              { /Subtype/Text /Name/Comment /C~[#1] /T~<\l__pn_title_str> /Contents~<\l__pn_str> /Open~false }
+              { /Subtype/Text /Name/Comment /C~[#1] /T~<\l__pn_title_str> /Contents~<\l__pn_str> /Open~false /LaTeXNote~true }
             \hss
           }
       }
