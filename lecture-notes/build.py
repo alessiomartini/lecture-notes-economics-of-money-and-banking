@@ -1,35 +1,34 @@
-r"""Build the book. Run from lecture-notes/.
+r"""Build the book (A4, paged). Run from lecture-notes/.
 
-  python build.py           # scroll book: recompile only the chapters whose .tex changed, reassemble build/book.pdf
-  python build.py ch05      # scroll book: recompile only chapter(s) matching ch05, reassemble
-  python build.py all       # full latexmk build (cross-references) + every chapter + reassemble
-  python build.py pages     # only the normal paged book: latexmk -> build/main.pdf, copied to build/book-pages.pdf
+  python build.py           # latexmk -> build/main.pdf, copied to build/book.pdf (what sync-pdfs.ps1 copies)
 
-build/book.pdf is the continuous-scroll book (one long page per chapter, bookmarks): what sync-pdfs.ps1 copies.
-The first time (or after adding labels/chapters) run "python build.py all". See scroll.py.
-Check overfull boxes in the paged build:  grep "Overfull" build/main.log
+Check afterwards:  grep -E "\.tex:[0-9]+:|undefined|Overfull" build/main.log
+The title page shows the version: number of commits of the repo + short hash, and the build date
+(written to build/version.tex; a "+" marks uncommitted changes).
+(The continuous-scroll build, scroll.py, was dropped on 2026-12-22.)
 """
-import os, shutil, subprocess, sys
+import datetime, os, shutil, subprocess, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-os.chdir(HERE)
-args = sys.argv[1:]
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 
-def pages():
-    code = subprocess.call(['latexmk', '-pdf', '-outdir=build', '-interaction=nonstopmode', '-file-line-error', 'main.tex'])
-    if code == 0:
-        try:
-            shutil.copyfile('build/main.pdf', 'build/book-pages.pdf')
-        except OSError as e:
-            print(f'Could not update build/book-pages.pdf: {e}')
-    return code
+def git(*args):
+    try:
+        return subprocess.run(['git', *args], capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ''
 
 
-if args == ['pages']:
-    sys.exit(pages())
-if args == ['all'] or not os.path.exists('build/main.aux'):
-    if pages():
-        sys.exit(1)
-    args = ['all']
-sys.exit(subprocess.call([sys.executable, 'scroll.py', *args]))
+n, sha, dirty = git('rev-list', '--count', 'HEAD'), git('rev-parse', '--short', 'HEAD'), git('status', '--porcelain', '--', '.')
+version = f"{n or '?'}{'+' if dirty else ''}" + (f" ({sha})" if sha else '')
+os.makedirs('build', exist_ok=True)
+with open('build/version.tex', 'w', encoding='utf-8') as f:
+    f.write('\\def\\notesversion{%s}\\def\\notesdate{%s}\n' % (version, datetime.date.today().strftime('%d %B %Y').lstrip('0')))
+
+code = subprocess.call(['latexmk', '-pdf', '-outdir=build', '-interaction=nonstopmode', '-file-line-error', 'main.tex'])
+if code == 0:
+    try:
+        shutil.copyfile('build/main.pdf', 'build/book.pdf')
+    except OSError as e:
+        print(f'Could not update build/book.pdf: {e}')
+sys.exit(code)

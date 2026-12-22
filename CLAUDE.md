@@ -20,7 +20,7 @@ If RULES.md is missing (cloud session), the rules below still apply; don't recre
 ## LaTeX conventions (preamble.tex)
 - T-accounts: `\tacct[width]{Title}{assets, rows separated by \\}{liabilities}` inside `taccts`;
   `\amt{852}` right-aligns an amount.
-- Use `nfigure` (non-floating) instead of `figure`: floats inside paracol left almost empty pages.
+- Use `nfigure` (non-floating) instead of `figure`: it stays where it is written.
 - No end-of-book "Pseudo-exam and second reading" appendix so far (all exercises are short); passages taken out of the text go to a `\section*{Set aside}` at the chapter end.
 - Boxes: `intuition`, `finance` ("In the markets"), `casestudy` (FT article of the day), `reading`
   (assigned reading), `keyformulas`, `secondary`, `history`, `aside`, `coursenote`, `example`.
@@ -29,6 +29,6 @@ If RULES.md is missing (cloud session), the rules below still apply; don't recre
 - When writing LaTeX through the shell, backslashes get mangled: use the Edit/Write tools.
 
 ## Build and check
-- `cd lecture-notes && python build.py` recompiles the changed chapters and refreshes `build/book.pdf` (continuous-scroll book; chapter PDFs in `lecture-notes/build/scroll/`, links between chapters are not kept). `python build.py ch05` forces one chapter, `all` = full latexmk build, `pages` = paged `build/book-pages.pdf` (use it to check Overfull boxes).
-- Page is 31.5x18 cm: keep figures/tables under ~15 cm and right-column boxes on the page.
+- `cd lecture-notes && python build.py` = full latexmk build -> `build/main.pdf`, copied to `build/book.pdf` (A4).
+- Layout (since 2026-12-22): A4, one column, everything in the text; `coursenote` and `history` become PDF comments (plain text in a popup: keep them short, no essential formulas).
 - Then grep `build/main.log` for `\.tex:[0-9]+:`, `undefined`, `Overfull`, and look at the rendered pages (Read tool on `build/main.pdf`).

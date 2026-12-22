@@ -18,13 +18,15 @@
   Coursera and INET)\par}
   \vspace{2cm}
   {\large Personal study notes of Alessio Martini\par}
+  \vspace{0.3cm}
+  \InputIfFileExists{build/version.tex}{}{\def\notesversion{?}\def\notesdate{\today}}%
+  {\normalsize Version \notesversion, \notesdate\par}
   \vfill
-  \begin{minipage}{0.85\textwidth}\small
+  \begin{minipage}{0.9\textwidth}\small\raggedright
     These notes are a personal, non-commercial study aid derived from the video lectures of
     \emph{Economics of Money and Banking} by Perry G.~Mehrling, filmed at Barnard College
     (Columbia University) and published by ColumbiaLearn on YouTube, on Coursera, and by the
-    Institute for New Economic Thinking. Lecture content is paraphrased and re-derived from the
-    (automatic) transcripts of the videos, not transcribed; any mistakes are mine. All rights on
+    Institute for New Economic Thinking. \emph{How they were made.} The source is the video segments: their automatic YouTube captions (human captions for lectures 1--2) or, where there were none, transcripts made locally with the Whisper speech-recognition model (faster-whisper, \texttt{distil-large-v3}), paraphrased and re-derived, not transcribed; Mehrling's own lecture notes and the assigned readings used to check and to point to. The notes were written chapter by chapter with Claude Code (Anthropic), mostly by Claude Opus~5.5, some chapters drafted by Claude Sonnet~5.5 agents, under written rules: paraphrase, never invent; every point linked to the second of the video it comes from. Not reviewed by the lecturer: mistakes are possible. All rights on
     the original lectures belong to their authors.
   \end{minipage}
   \vspace{1cm}
@@ -64,19 +66,22 @@ assets on the left, liabilities (and net worth) on the right. A transaction is w
 \tacct{Borrower}{$+$Deposit}{$+$Loan}
 \end{taccts}
 
-\paragraph{The right column.} The page is laid out for a screen: the text is always on the left and a
-column on the right holds \textcolor{intcol}{\textbf{examples}}, \textcolor{srccol}{\textbf{course notes}},
-\textcolor{histcol}{\textbf{history}} boxes and \textcolor{histcol}{\textbf{asides}} (curiosities), your
-\textcolor{notecol!80!black}{\textbf{notes}} with their \textcolor{anscol}{\textbf{answers}}, and
-\textcolor{exercol}{\textbf{feedback}} on your solutions.
+\paragraph{Note boxes.} Everything is in the text, right after the paragraph it belongs to:
+\textcolor{intcol}{\textbf{examples}} and \textcolor{thmcol}{\textbf{proofs}} (boxed like the theorems),
+\textcolor{srccol}{\textbf{asides}}, your \textcolor{notecol!80!black}{\textbf{notes}} with their
+\textcolor{anscol}{\textbf{answers}}, and \textcolor{exercol}{\textbf{feedback}} on your solutions.
+\textcolor{cnotecol}{\textbf{Course notes}} (grey) and \textcolor{histcol}{\textbf{history}} (brown) are
+PDF comments: an icon in the right margin, level with their paragraph; click it, or open the comments
+pane of the viewer. They hold plain text only (formulas as \LaTeX\ source, timestamps as [L2.5 @ 3:10]
+without link) and are not printed.
 
 \paragraph{Video timestamps.} A tag such as \ts{2}{5}{3:10}\ means: lecture~2, video segment~5,
 at minute 3:10 of that segment. Every tag is a link to the video at that second.
 
 \paragraph{Your annotations.} While reading, write directly in the chapter files. The macro
-\verb|\note{...}| prints a comment in the right column next to the text where it is written: a doubt,
-an idea, a reminder. When a doubt is answered, the note and its answer become one box in the right
-column. Requests about the notes themselves are collected in the chapter \emph{Requests about these
+\verb|\note{...}| prints a comment in a yellow box right after the paragraph where it is written: a doubt,
+an idea, a reminder. When a doubt is answered, the note and its answer become one box in the
+text. Requests about the notes themselves are collected in the chapter \emph{Requests about these
 notes}, which also lists how read and unread notes are marked.
 
 \flushside

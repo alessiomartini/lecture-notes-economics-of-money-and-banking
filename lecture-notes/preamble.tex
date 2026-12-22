@@ -7,25 +7,17 @@
 \usepackage{newpxtext,newpxmath} % provides the AMS symbols: do not load amssymb
 \usepackage{bm}
 \usepackage{microtype}
-% Screen layout (31.5x18 cm = Acer Aspire E15 screen minus 15 mm (left/right) and 7 mm (top/bottom) viewer margin, PDF viewer in reading mode, not printed): two parallel columns (paracol), the text column
-% 18.8 cm and a 10 cm right column (was 15 + 6.5 until 2026-11-05) for notes, answers, feedback,
-% examples, proofs, course notes, history and asides. Every right-column item starts level with the
-% paragraph it belongs to; if the right column is still busy, the text waits (white space).
-% The old A4 print layout was: a4paper,inner=2.4cm,outer=3.6cm,marginparwidth=3.0cm,marginparsep=0.3cm (twoside).
-\ifdefined\scrollmode % continuous-scroll build (scroll.py): tall header-free pages, stacked afterwards
-  \usepackage[paperwidth=31.5cm,paperheight=100cm,top=0.3cm,bottom=0.3cm,left=0.9cm,textwidth=29.3cm,
-    marginparsep=0.5cm,marginparwidth=10cm]{geometry}
-\else
-\usepackage[paperwidth=31.5cm,paperheight=18cm,includehead,top=0.4cm,bottom=1.5cm,left=0.9cm,textwidth=29.3cm,
-  marginparsep=0.5cm,marginparwidth=10cm,headheight=14pt,headsep=0.15cm]{geometry} % one-line header holds the page number: no footer
-\fi
-\usepackage{paracol}
-\usepackage{needspace} % \Needspace*{10.5cm} before a tall unbreakable right-column box (history) that would run off the page
-\setcolumnwidth{18.8cm/0.5cm,10cm}
-% counters shared by the two columns (equations in a proof, examples, answers ... in the right column)
-% (sectioning counters cannot be global with this kernel: they are copied to the right column by
-% \synccounter before each switch, see \side@emit)
-\globalcounter{equation}\globalcounter{footnote}\globalcounter{figure}
+% A4 layout, one column (Alessio 2026-12-22: no right column, everything in the text; the screen
+% 31.5x18 cm two-column layout and the continuous-scroll build were dropped). The page number is in
+% the one-line header: no footer.
+\usepackage[a4paper,margin=2cm,includehead,headheight=15pt,headsep=0.3cm]{geometry}
+\usepackage{needspace}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+% a heading never sits alone at the bottom of a page
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{6\baselineskip}}
+\AddToHook{cmd/paragraph/before}{\Needspace{4\baselineskip}}
 \usepackage{booktabs,array,tabularx,longtable}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[shortlabels,inline]{enumitem}
@@ -47,23 +39,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\leftmark}
-\fancyhead[R]{\small\makebox[\marginparwidth][r]{\rightmark\quad\thepage}}
+\fancyhead[R]{\small\thepage}
+% marks not in capitals (\MakeUppercase breaks a \cref in a heading: undefined CH:... labels)
+\renewcommand{\chaptermark}[1]{\markboth{\ifnum\value{chapter}>0 \thechapter.\ \fi#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
 \renewcommand{\headrulewidth}{0.3pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\small\makebox[\marginparwidth][r]{\thepage}}\renewcommand{\headrulewidth}{0pt}}
-\ifdefined\scrollmode
-  \raggedbottom \pagestyle{empty}\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
-  % first and last page of the \include d chapter, for scroll.py
-  \newcounter{scrollabs}\newwrite\scrollpg\immediate\openout\scrollpg=\jobname.scrollpages
-  \AddToHook{shipout/before}{\stepcounter{scrollabs}}
-  \AddToHook{include/before}{\immediate\write\scrollpg{\the\numexpr\value{scrollabs}+1\relax}}
-  \AddToHook{include/after}{\immediate\write\scrollpg{\the\value{scrollabs}}}
-  % a chapter longer than ~3 pages of 100 cm starts a new long page at the next \section (clean seam, PDF viewers
-  % stop at ~508 cm); the page number of every break goes to the same file, scroll.py stacks accordingly
-  \newcounter{scrollsince}
-  \newcommand{\scrollbreak}{\clearpage\immediate\write\scrollpg{\the\numexpr\value{scrollabs}+1\relax}\setcounter{scrollsince}{\value{scrollabs}}}
-  \AddToHook{include/before}{\setcounter{scrollsince}{\value{scrollabs}}}
-  \AddToHook{cmd/section/before}{\ifnum\numexpr\value{scrollabs}-\value{scrollsince}\relax>2 \scrollbreak\fi}
-\fi
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 % ---------- colours (bright on purpose: yellow notes, blue definitions, red theorems, green examples) ----------
 \definecolor{defcol}{HTML}{1565C0}  % blue: definitions
@@ -76,7 +57,8 @@
 \definecolor{keycol}{HTML}{C2185B}  % magenta: key formulas
 \definecolor{exercol}{HTML}{3949AB} % indigo: exercises
 \definecolor{srccol}{HTML}{546E7A}  % grey-blue: sources, course notes, remarks
-\definecolor{histcol}{HTML}{B8860B} % bronze: history boxes (classical columns)
+\definecolor{histcol}{HTML}{795548} % brown: history boxes
+\definecolor{cnotecol}{HTML}{757575} % grey: course notes
 \definecolor{recallcol}{HTML}{00ACC1} % cyan: recall boxes (material already seen earlier)
 \definecolor{doubtcol}{HTML}{C62828}
 \definecolor{ideacol}{HTML}{1565C0}
@@ -108,29 +90,27 @@
 \theoremstyle{colrem}
 \newtheorem{remark}[definition]{Remark}
 \crefname{exercise}{Exercise}{Exercises}
-\globalcounter{definition}\globalcounter{exercise}
 
-% Right-column items are queued and written into the right column at the next point where the
-% text column is between paragraphs at top level (end of the paragraph, end of a box, end of a
-% list): there the columns are synchronised, the queued items are typeset in the right column,
-% and the text continues from where it was.
+% Notes, examples, proofs, course notes, history, asides ("side items") are queued and typeset in the
+% text at the next point where it is between paragraphs at top level (end of the paragraph, end of a
+% box, end of a list), so a box never cuts a sentence in two.
+% (Until 2026-12-22 they went to a right column; chapter files still open a \begin{paracol}{2},
+% now an empty environment, closed at the end of the file by the include/end hook.)
 \makeatletter
+\newenvironment{paracol}[1]{}{}
 \newif\ifnote@inbox
 \newif\ifside@inright
 \def\note@queue{}
 \def\side@pcname{paracol}
+\def\side@docname{document}
 \newcommand{\side@emit}{\ifx\note@queue\@empty\else
   \let\note@tmp\note@queue\gdef\note@queue{}%
-  \synccounter{chapter}\synccounter{section}\synccounter{subsection}\synccounter{subsubsection}%
-  \switchcolumn*\side@inrighttrue\note@tmp\par\side@inrightfalse\switchcolumn\fi}
+  \side@inrighttrue\note@tmp\par\side@inrightfalse\fi}
 \newcommand{\note@flush}{\ifvmode\ifnote@inbox\else\ifside@inright\else
-  \ifx\@currenvir\side@pcname\side@emit\fi\fi\fi\fi}
+  \ifx\@currenvir\side@pcname\side@emit\else\ifx\@currenvir\side@docname\side@emit\fi\fi\fi\fi\fi}
 \newcommand{\side@put}[1]{\gappto\note@queue{#1}\note@flush}
 \AddToHook{para/after}{\note@flush}
 \tcbset{note queue/.code={\appto\kvtcb@afterbox{\note@flush}}}
-% every chapter/appendix file is one paracol environment: it starts right after the \chapter
-% line of the file (\begin{paracol}{2}) and is closed here (appendix A, only long tables, has none:
-% longtable does not work inside paracol)
 \AddToHook{include/end}{\par\note@flush\ifx\@currenvir\side@pcname\end{paracol}\fi}
 \newcommand{\flushside}{\par\note@flush}
 \makeatother
@@ -142,7 +122,6 @@
 \tcolorboxenvironment{proposition}{thmbox=thmcol}
 \tcolorboxenvironment{lemma}{thmbox=thmcol}
 \tcolorboxenvironment{corollary}{thmbox=thmcol}
-% (examples are boxed in the right column, see \begin{example} below)
 \tcolorboxenvironment{exercise}{thmbox=exercol}
 \tcolorboxenvironment{remark}{thmbox=srccol}
 
@@ -177,14 +156,12 @@
   \begin{tabular}[t]{@{}>{\raggedright\arraybackslash}p{#1}@{}}#3\end{tabular} &
   \begin{tabular}[t]{@{\,}>{\raggedright\arraybackslash}p{\dimexpr#1-0.2em}@{}}#4\end{tabular}
   \end{tabular}}
-% non-floating figure (floats inside paracol columns can leave a page almost empty): same caption
-% and numbering as figure
+% non-floating figure (figure where it is written): same caption and numbering as figure
 \makeatletter
 \newenvironment{nfigure}{\par\medskip\begin{center}\def\@captype{figure}}{\end{center}\medskip}
 \makeatother
 % several T-accounts side by side, centred
 \newenvironment{taccts}{\par\smallskip\begin{center}\renewcommand{\arraystretch}{1.15}}{\end{center}\smallskip}
-% Note on course material (errata, missing lectures, differences 2013/2024): right column, see below
 % Secondary material ("beyond the core"): can be skipped on a first reading
 \newtcolorbox{secondary}[1][]{enhanced,breakable,colback=white,colframe=white,boxrule=0pt,
   borderline west={1.5pt}{0pt}{srccol!60},sharp corners,left=8pt,right=0pt,top=1pt,bottom=1pt,
@@ -193,8 +170,7 @@
   coltitle=srccol,colbacktitle=white,fonttitle=\bfseries,titlerule=0pt,toptitle=0pt,bottomtitle=0pt,
   before upper={\csname note@inboxtrue\endcsname},note queue}
 % ============================================================
-%  The right column: the reader's notes/answers/feedback in \scriptsize; examples, proofs, course notes,
-%  history and asides in \footnotesize
+%  Side items, typeset in the text after the paragraph they belong to (no right column since 2026-12-22)
 % ============================================================
 %  \note{...}     the reader's comment/doubt, NEW (not yet read by Claude)
 %  \note*{...}    a request that has been carried out (green DONE tag)
@@ -204,105 +180,172 @@
 %                 bar "ANSWER n: topic" and the answer; \answerpart{topic} starts a further
 %                 answer in the same box (one per question); \label{ans:...} makes it citable
 %  \feedback{...} a comment on one of the reader's own solutions (indigo)
-%  \begin{history}[topic], \begin{aside}[topic], \begin{coursenote}[topic]
-%  example and proof environments are also printed here (sideexample = example)
-%  Inside a coloured box of the main text, margin items appear right after the box.
+%  \begin{coursenote}[topic] (grey), \begin{history}[topic] (brown), \begin{aside}[topic],
+%  \begin{recall}[topic]: note boxes in the style of the answers (light fill, thin frame, title bar)
+%  example and proof: normal boxed environments (sideexample = example)
+%  Inside a coloured box of the main text, side items appear right after the box.
 \makeatletter
 \tcbset{sidebox/.style={enhanced,colback=#1!25,colframe=#1,boxrule=0.5pt,arc=1pt,
-    left=3pt,right=3pt,top=2pt,bottom=2pt,before skip=0pt,after skip=0pt,
-    fontupper=\scriptsize\sffamily\mdseries\upshape\raggedright,fonttitle=\scriptsize\sffamily\bfseries,
+    left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=6pt,after skip=6pt,breakable,
+    fontupper=\footnotesize\sffamily\mdseries\upshape,fonttitle=\footnotesize\sffamily\bfseries,
     before upper={\note@inboxtrue}}}
 \newcommand{\side@tag}[2]{\colorbox{#1}{\textcolor{white}{\bfseries\scriptsize #2}}\par}
+% a side item never starts in the last lines of a page
+\newcommand{\side@need}{\Needspace{5\baselineskip}}
 % Notes and answered notes are numbered per chapter like footnotes: a small dark-yellow number in
 % the text marks the point where the note was written, the same number starts its box.
 \newcounter{sidenote}[chapter]
-\globalcounter{sidenote}
 \newcommand{\side@numput}[1]{\stepcounter{sidenote}%
   \ifhmode\ifdim\lastkern=0.01pt\textsuperscript{\sffamily\bfseries\color{anscol!75!black},}\fi
     \textsuperscript{\sffamily\bfseries\color{anscol!75!black}\thesidenote}\kern0.01pt\fi
   \begingroup\edef\x{\endgroup\noexpand\side@put{\def\noexpand\side@num{\thesidenote}\unexpanded{#1}}}\x}
 \newcommand{\side@numtag}{{\bfseries\color{anscol!75!black}\side@num}\enspace}
-\NewDocumentCommand{\note}{s t+ +m}{\side@numput{\begin{tcolorbox}[sidebox=notecol]%
+\NewDocumentCommand{\note}{s t+ +m}{\side@numput{\side@need\begin{tcolorbox}[sidebox=notecol]%
   \IfBooleanT{#1}{\side@tag{okcol}{DONE}}\IfBooleanT{#2}{\side@tag{defcol}{SEEN}}\side@numtag#3\end{tcolorbox}}}
-\newcommand{\feedback}[1]{\side@put{\begin{tcolorbox}[sidebox=exercol]\side@tag{exercol}{FEEDBACK}#1\end{tcolorbox}}}
+\newcommand{\feedback}[1]{\side@put{\side@need\begin{tcolorbox}[sidebox=exercol]\side@tag{exercol}{FEEDBACK}#1\end{tcolorbox}}}
 \newcounter{answer}[chapter]
 \renewcommand{\theanswer}{\thechapter.\arabic{answer}}
 \crefname{answer}{answer}{answers}
-\globalcounter{answer}
 \newcommand{\answerpart}[1]{\refstepcounter{answer}%
-  \tcbsubtitle[colback=anscol,colframe=anscol,coltext=black,fontupper=\scriptsize\sffamily\bfseries,
+  \tcbsubtitle[colback=anscol,colframe=anscol,coltext=black,fontupper=\footnotesize\sffamily\bfseries,
     left=3pt,top=0.5pt,bottom=0.5pt,before skip=2pt,after skip=2pt]{ANSWER \theanswer\ifx&#1&\else: #1\fi}}
-\NewDocumentEnvironment{answer}{m O{} +b}{\side@numput{\begin{tcolorbox}[sidebox=notecol,colback=notecol!12]%
+\NewDocumentEnvironment{answer}{m O{} +b}{\side@numput{\side@need\begin{tcolorbox}[sidebox=notecol,colback=notecol!12]%
   \side@numtag#1\answerpart{#2}#3\end{tcolorbox}}}{}
-% Content boxes of the right column (examples, proofs, course notes, history, asides): \footnotesize,
-% one step above the \scriptsize of the reader's notes
-\tcbset{sidecontent/.style={sidebox=#1,colback=#1!6,breakable,
-    fontupper=\footnotesize\mdseries\upshape\raggedright,fonttitle=\footnotesize\sffamily\bfseries,coltitle=white,colbacktitle=#1}}
-\NewDocumentEnvironment{aside}{O{} +b}{\side@put{\begin{tcolorbox}[sidecontent=histcol,
+% Note boxes (course notes, history, asides, recalls): the look of the answer boxes, \small, with a
+% title bar in a darker tone of the box colour
+\tcbset{sidecontent/.style={sidebox=#1,colback=#1!7,colframe=#1!70,
+    fontupper=\small\mdseries\upshape,fonttitle=\footnotesize\sffamily\bfseries,coltitle=black,colbacktitle=#1!35,
+    titlerule=0pt,toptitle=1pt,bottomtitle=1pt}}
+\NewDocumentEnvironment{aside}{O{} +b}{\side@put{\side@need\begin{tcolorbox}[sidecontent=srccol,
   title={\boxtitle{Aside}{#1}}]#2\end{tcolorbox}}}{}
 % Recall: a repetition of something explained earlier (another chapter, earlier in this one),
 % restated briefly with a \cref to the original, so that it is visibly a repetition.
 % Longer repeated passages go verbatim to a "Set aside" section at the end of the chapter.
-\NewDocumentEnvironment{recall}{O{} +b}{\side@put{\begin{tcolorbox}[sidecontent=recallcol,
+\NewDocumentEnvironment{recall}{O{} +b}{\side@put{\side@need\begin{tcolorbox}[sidecontent=recallcol,
   title={\boxtitle{Recall}{#1}}]#2\end{tcolorbox}}}{}
-\NewDocumentEnvironment{coursenote}{O{} +b}{\side@put{\begin{tcolorbox}[sidecontent=srccol,
-  title={\boxtitle{Course note}{#1}}]#2\end{tcolorbox}}}{}
-% Examples and proofs keep their theorem-like look (numbering, labels, QED) but go to the right column
-\let\origexample\example \let\endorigexample\endexample
-\RenewDocumentEnvironment{example}{o +b}{\side@put{\begin{tcolorbox}[thmbox=intcol,
-  fontupper=\footnotesize,before skip=0pt,after skip=0pt]%
-  \IfValueTF{#1}{\begin{origexample}[#1]}{\begin{origexample}}#2\end{origexample}\end{tcolorbox}}}{}
+% Course notes and history: real PDF comments (Alessio 2026-12-22), like "add note" in a PDF editor:
+% an icon in the right margin, level with the end of the paragraph they belong to; the text opens on
+% click and is listed in the viewer's comments pane. A comment holds plain text only: maths stays as
+% LaTeX source, \ts tags become [L4 @ 3:10] (not clickable), \cref{x} becomes [x]; comments do not print.
+\ExplSyntaxOn
+\str_new:N \l__pn_str
+\str_new:N \l__pn_title_str
+\cs_new_protected:Npn \__pn_clean:n #1
+  {
+    \str_set:Nn \l__pn_str {#1}
+    \regex_replace_all:nnN { \\ts\x20*\{(\d+)\}\{(\d+)\}\{([^\}]*)\} } { [L\1.\2\x20@\x20\3] } \l__pn_str
+    % LaTeX accents -> UTF-8 bytes (before the ~ and quote rules below)
+    \regex_match:nnT { \\[\'\`\"\^\~cvHols] } \l__pn_str % accents only if there are any (speed)
+    {
+    \regex_replace_all:nnN { \\\'\x20*(?:\{e\}|e) } { \x{C3}\x{A9} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{a\}|a) } { \x{C3}\x{A1} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{o\}|o) } { \x{C3}\x{B3} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{u\}|u) } { \x{C3}\x{BA} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{i\}|i) } { \x{C3}\x{AD} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{\\i\}|\\i) } { \x{C3}\x{AD} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{E\}|E) } { \x{C3}\x{89} } \l__pn_str
+    \regex_replace_all:nnN { \\\`\x20*(?:\{e\}|e) } { \x{C3}\x{A8} } \l__pn_str
+    \regex_replace_all:nnN { \\\`\x20*(?:\{a\}|a) } { \x{C3}\x{A0} } \l__pn_str
+    \regex_replace_all:nnN { \\\`\x20*(?:\{o\}|o) } { \x{C3}\x{B2} } \l__pn_str
+    \regex_replace_all:nnN { \\\`\x20*(?:\{u\}|u) } { \x{C3}\x{B9} } \l__pn_str
+    \regex_replace_all:nnN { \\\`\x20*(?:\{i\}|i) } { \x{C3}\x{AC} } \l__pn_str
+    \regex_replace_all:nnN { \\\"\x20*(?:\{a\}|a) } { \x{C3}\x{A4} } \l__pn_str
+    \regex_replace_all:nnN { \\\"\x20*(?:\{o\}|o) } { \x{C3}\x{B6} } \l__pn_str
+    \regex_replace_all:nnN { \\\"\x20*(?:\{u\}|u) } { \x{C3}\x{BC} } \l__pn_str
+    \regex_replace_all:nnN { \\\"\x20*(?:\{A\}|A) } { \x{C3}\x{84} } \l__pn_str
+    \regex_replace_all:nnN { \\\"\x20*(?:\{O\}|O) } { \x{C3}\x{96} } \l__pn_str
+    \regex_replace_all:nnN { \\\"\x20*(?:\{U\}|U) } { \x{C3}\x{9C} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{c\}|c) } { \x{C4}\x{87} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{n\}|n) } { \x{C5}\x{84} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{s\}|s) } { \x{C5}\x{9B} } \l__pn_str
+    \regex_replace_all:nnN { \\\'\x20*(?:\{y\}|y) } { \x{C3}\x{BD} } \l__pn_str
+    \regex_replace_all:nnN { \\\"\x20*(?:\{e\}|e) } { \x{C3}\x{AB} } \l__pn_str
+    \regex_replace_all:nnN { \\\"\x20*(?:\{i\}|i) } { \x{C3}\x{AF} } \l__pn_str
+    \regex_replace_all:nnN { \\\^\x20*(?:\{i\}|i) } { \x{C3}\x{AE} } \l__pn_str
+    \regex_replace_all:nnN { \\\^\x20*(?:\{u\}|u) } { \x{C3}\x{BB} } \l__pn_str
+    \regex_replace_all:nnN { \\\^\x20*(?:\{e\}|e) } { \x{C3}\x{AA} } \l__pn_str
+    \regex_replace_all:nnN { \\\^\x20*(?:\{o\}|o) } { \x{C3}\x{B4} } \l__pn_str
+    \regex_replace_all:nnN { \\\^\x20*(?:\{a\}|a) } { \x{C3}\x{A2} } \l__pn_str
+    \regex_replace_all:nnN { \\\~\x20*(?:\{n\}|n) } { \x{C3}\x{B1} } \l__pn_str
+    \regex_replace_all:nnN { \\c(?:\x20*\{c\}|\x20+c) } { \x{C3}\x{A7} } \l__pn_str
+    \regex_replace_all:nnN { \\v(?:\x20*\{c\}|\x20+c) } { \x{C4}\x{8D} } \l__pn_str
+    \regex_replace_all:nnN { \\v(?:\x20*\{s\}|\x20+s) } { \x{C5}\x{A1} } \l__pn_str
+    \regex_replace_all:nnN { \\v(?:\x20*\{z\}|\x20+z) } { \x{C5}\x{BE} } \l__pn_str
+    \regex_replace_all:nnN { \\v(?:\x20*\{r\}|\x20+r) } { \x{C5}\x{99} } \l__pn_str
+    \regex_replace_all:nnN { \\v(?:\x20*\{C\}|\x20+C) } { \x{C4}\x{8C} } \l__pn_str
+    \regex_replace_all:nnN { \\v(?:\x20*\{S\}|\x20+S) } { \x{C5}\x{A0} } \l__pn_str
+    \regex_replace_all:nnN { \\H(?:\x20*\{o\}|\x20+o) } { \x{C5}\x{91} } \l__pn_str
+    \regex_replace_all:nnN { \\H(?:\x20*\{u\}|\x20+u) } { \x{C5}\x{B1} } \l__pn_str
+    \regex_replace_all:nnN { \\o(\W) } { \x{C3}\x{B8}\1 } \l__pn_str
+    \regex_replace_all:nnN { \\l(\W) } { \x{C5}\x{82}\1 } \l__pn_str
+    \regex_replace_all:nnN { \\\^\{\} } { \^ } \l__pn_str
+    \regex_replace_all:nnN { \\([&\%_\#\$]) } { \1 } \l__pn_str
+    \regex_replace_all:nnN { \\ss(\W) } { \x{C3}\x{9F}\1 } \l__pn_str
+    }
+    \regex_replace_all:nnN { --- } { \x{E2}\x{80}\x{94} } \l__pn_str
+    \regex_replace_all:nnN { -- } { \x{E2}\x{80}\x{93} } \l__pn_str
+    \regex_replace_all:nnN { \\label\x20*\{[^\}]*\} } { } \l__pn_str
+    \regex_replace_all:nnN { \\[cC]ref\x20*\{([^\}]*)\} } { [\1] } \l__pn_str
+    \prg_replicate:nn { 3 }
+      { \regex_replace_all:nnN { \\(?:textbf|emph|textit|textsc|texttt|text|mathrm|mathbf|enquote)\x20*\{([^\{\}]*)\} } { \1 } \l__pn_str }
+    \regex_replace_all:nnN { \\(?:,|;|quad|qquad|\x20) } { \x20 } \l__pn_str
+    \regex_replace_all:nnN { \\(?:small|med|big)skip|\\(?:no)?indent } { } \l__pn_str
+    \regex_replace_all:nnN { \~ } { \x20 } \l__pn_str
+    \regex_replace_all:nnN { ``|'' } { \" } \l__pn_str
+    \regex_replace_all:nnN { \s+ } { \x20 } \l__pn_str
+    \regex_replace_all:nnN { \x20*\\par\x20* } { \x0A\x0A } \l__pn_str
+    \str_set:Nx \l__pn_str { \tl_to_str:N \l__pn_str }
+  }
+\cs_generate_variant:Nn \str_set_convert:Nnnn { NV }
+\cs_generate_variant:Nn \regex_extract_all:nnN { nV }
+\seq_new:N \l__pn_labels_seq
+\cs_new_protected:Npn \pdfnote #1#2#3#4#5 % colour, kind, topic (may be empty), text, cleveref type
+  {
+    \str_set:Nn \l__pn_str {#4}
+    \regex_extract_all:nVN { \\label\x20*\{\K[^\}]* } \l__pn_str \l__pn_labels_seq
+    \tl_if_blank:nTF {#3} { \__pn_clean:n {#2} } { \__pn_clean:n {#2:~#3} }
+    \str_set_convert:NVnn \l__pn_title_str \l__pn_str { utf8 } { utf16/hex }
+    \__pn_clean:n {#4}
+    \str_set_convert:NVnn \l__pn_str \l__pn_str { utf8 } { utf16/hex }
+    \par\nointerlineskip
+    \vbox_to_zero:n
+      {
+        \vss
+        \hbox_to_zero:n
+          {
+            \skip_horizontal:n { \textwidth + 6pt }
+            \seq_map_inline:Nn \l__pn_labels_seq { \refstepcounter{pdfnote} \label[#5]{##1} }
+            \pdfannot~width~14pt~height~14pt~depth~0pt
+              { /Subtype/Text /Name/Comment /C~[#1] /T~<\l__pn_title_str> /Contents~<\l__pn_str> /Open~false }
+            \hss
+          }
+      }
+    \nointerlineskip
+  }
+\ExplSyntaxOff
+% a \label inside a comment anchors at the icon; \cref prints "course note (p. 45)"
+\newcounter{pdfnote}\renewcommand{\thepdfnote}{\thepage}
+\crefformat{coursenote}{#2course note (p.~#1)#3}\Crefformat{coursenote}{#2Course note (p.~#1)#3}
+\crefformat{historynote}{#2history note (p.~#1)#3}\Crefformat{historynote}{#2History note (p.~#1)#3}
+\crefname{coursenote}{course note}{course notes}\crefname{historynote}{history note}{history notes}
+\NewDocumentEnvironment{coursenote}{O{} +b}{\side@put{\pdfnote{0.46 0.46 0.46}{Course note}{#1}{#2}{coursenote}}}{}
+% History: a fact from the history of physics/mathematics (brown PDF comment)
+\NewDocumentEnvironment{history}{O{} +b}{\side@put{\pdfnote{0.47 0.33 0.28}{History}{#1}{#2}{historynote}}}{}
+% Examples and proofs: in the text, boxed like the theorems (green / light red)
+\tcolorboxenvironment{example}{thmbox=intcol}
 \NewDocumentEnvironment{sideexample}{o +b}{\IfValueTF{#1}{\begin{example}[#1]}{\begin{example}}#2\end{example}}{}
-\let\origproof\proof \let\endorigproof\endproof
-% A proof must start level with the top of its theorem: a theorem directly followed by \begin{proof}
-% is held back (\thm@pend) and typeset by the proof, right after the proof has been queued.
-\def\thm@pend{}
-\newtoks\thm@tk
-\newcommand{\thm@typeset}{{\edef\@currenvir{\side@pcname}\begin{tcolorbox}[thmbox=thmcol]\expandafter\IfValueTF\expandafter{\thm@opt}%
-  {\begin{orig\thm@cur}[\thm@opt]\the\thm@tk\end{orig\thm@cur}}{\begin{orig\thm@cur}\the\thm@tk\end{orig\thm@cur}}\end{tcolorbox}}}
-\newcommand{\thm@peek}[3]{\def\thm@a{proof}\def\thm@b{#3}%
-  \ifx\thm@a\thm@b\gdef\thm@pend{\thm@typeset}\else\thm@typeset\fi#1#2{#3}}
-\newcommand{\thm@look}[2]{\@ifnextchar\begin{\thm@peek{#1{#2}}}{\thm@typeset#1{#2}}}
-\RenewDocumentEnvironment{proof}{o +b}{\par{\edef\@currenvir{\side@pcname}\side@put{\begin{tcolorbox}[thmbox=thmcol,colback=thmcol!3,
-  fontupper=\footnotesize,before skip=0pt,after skip=0pt]%
-  \IfValueTF{#1}{\begin{origproof}[#1]}{\begin{origproof}}#2\end{origproof}\end{tcolorbox}}%
-  \thm@pend}\gdef\thm@pend{}}{}
-\@for\thm@n:=theorem,proposition,lemma,corollary\do{%
-  \RemoveFromHook{env/\thm@n/before}[tcolorbox]\RemoveFromHook{env/\thm@n/after}[tcolorbox]%
-  \expandafter\let\csname orig\thm@n\expandafter\endcsname\csname\thm@n\endcsname
-  \expandafter\let\csname endorig\thm@n\expandafter\endcsname\csname end\thm@n\endcsname
-  \expandafter\edef\csname thm@def@\thm@n\endcsname{\noexpand\RenewDocumentEnvironment{\thm@n}{o +b}%
-    {\noexpand\global\noexpand\thm@tk{##2}\noexpand\gdef\noexpand\thm@cur{\thm@n}\noexpand\gdef\noexpand\thm@opt{##1}\noexpand\thm@look}{}}%
-  \csname thm@def@\thm@n\endcsname}
+\tcolorboxenvironment{proof}{thmbox=thmcol,colback=thmcol!3}
+% boxes of the text never start in the last lines of a page either
+\AddToHook{env/definition/before}[need]{\Needspace{5\baselineskip}}\DeclareHookRule{env/definition/before}{need}{before}{tcolorbox}
+\AddToHook{env/theorem/before}[need]{\Needspace{5\baselineskip}}\DeclareHookRule{env/theorem/before}{need}{before}{tcolorbox}
+\AddToHook{env/proposition/before}[need]{\Needspace{5\baselineskip}}\DeclareHookRule{env/proposition/before}{need}{before}{tcolorbox}
+\AddToHook{env/lemma/before}[need]{\Needspace{5\baselineskip}}\DeclareHookRule{env/lemma/before}{need}{before}{tcolorbox}
+\AddToHook{env/corollary/before}[need]{\Needspace{5\baselineskip}}\DeclareHookRule{env/corollary/before}{need}{before}{tcolorbox}
+\AddToHook{env/example/before}[need]{\Needspace{5\baselineskip}}\DeclareHookRule{env/example/before}{need}{before}{tcolorbox}
+\AddToHook{env/proof/before}[need]{\Needspace{5\baselineskip}}\DeclareHookRule{env/proof/before}{need}{before}{tcolorbox}
+\AddToHook{env/exercise/before}[need]{\Needspace{5\baselineskip}}\DeclareHookRule{env/exercise/before}{need}{before}{tcolorbox}
+\AddToHook{env/remark/before}[need]{\Needspace{5\baselineskip}}\DeclareHookRule{env/remark/before}{need}{before}{tcolorbox}
 \makeatother
-% History: a fact from the history of finance/mathematics, framed like a classical
-% temple front: a dentilled entablature (the title) on two Ionic columns (not breakable)
-\newcommand{\histcolumn}[2]{% #1 = foot of the column, #2 = top of the capital (coordinate names)
-  \fill[histcol] ([xshift=-6pt]#1) rectangle ([xshift=6pt,yshift=2.5pt]#1);
-  \fill[histcol] ([xshift=-4.5pt,yshift=2.5pt]#1) rectangle ([xshift=4.5pt,yshift=4pt]#1);
-  \fill[histcol!15] ([xshift=-3.5pt,yshift=4pt]#1) rectangle ([xshift=3.5pt,yshift=-5pt]#2);
-  \foreach \dx in {-3.5,-1.2,1.2,3.5}
-    \draw[histcol,line width=0.4pt] ([xshift=\dx pt,yshift=4pt]#1) -- ([xshift=\dx pt,yshift=-5pt]#2);
-  \fill[histcol] ([xshift=-4.5pt,yshift=-5pt]#2) rectangle ([xshift=4.5pt,yshift=-2.5pt]#2);
-  \foreach \dx in {-4.5,4.5} {
-    \draw[histcol,line width=0.8pt,fill=white] ([xshift=\dx pt,yshift=-4.5pt]#2) circle (1.9pt);
-    \fill[histcol] ([xshift=\dx pt,yshift=-4.5pt]#2) circle (0.6pt);}
-  \fill[histcol] ([xshift=-6.5pt,yshift=-2.5pt]#2) rectangle ([xshift=6.5pt]#2);}
-\makeatletter
-\NewDocumentEnvironment{history}{O{} +b}{\side@put{\begin{tcolorbox}[histbox,title={\boxtitle{History}{#1}}]#2\end{tcolorbox}}}{}
-\makeatother
-\tcbset{histbox/.style={enhanced,colback=histcol!6,colframe=histcol,boxrule=0.8pt,sharp corners,
-  fonttitle=\footnotesize\sffamily\bfseries,fontupper=\normalfont\footnotesize\raggedright,coltitle=white,colbacktitle=histcol,
-  left=18pt,right=18pt,top=6pt,bottom=3pt,before skip=0pt,after skip=0pt,
-  before upper={\csname note@inboxtrue\endcsname},
-  overlay={
-    \draw[histcol,line width=2.5pt,dash pattern=on 2.5pt off 2pt]
-      ([yshift=-1.25pt]title.south west) -- ([yshift=-1.25pt]title.south east);
-    \coordinate (hfL) at ([xshift=9pt]frame.south west);
-    \coordinate (htL) at ([xshift=9pt,yshift=-2.5pt]title.south west);
-    \coordinate (hfR) at ([xshift=-9pt]frame.south east);
-    \coordinate (htR) at ([xshift=-9pt,yshift=-2.5pt]title.south east);
-    \histcolumn{hfL}{htL}\histcolumn{hfR}{htR}}}}
 % The reader's own solution to an exercise, placed right below the exercise
 %   \begin{mysolution}[optional topic] ... \end{mysolution}
 \newtcolorbox{mysolution}[1][]{notebox=exercol,colback=exercol!5,fontupper=\small,
