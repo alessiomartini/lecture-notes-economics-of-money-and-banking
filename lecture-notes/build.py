@@ -19,7 +19,7 @@ def git(*args):
         return ''
 
 
-n, sha, dirty = git('rev-list', '--count', 'HEAD'), git('rev-parse', '--short', 'HEAD'), git('status', '--porcelain', '--', '.')
+n, sha, dirty = git('rev-list', '--count', 'HEAD'), git('rev-parse', '--short', 'HEAD'), git('status', '--porcelain', '--untracked-files=no', '--', '.')
 version = f"{n or '?'}{'+' if dirty else ''}" + (f" ({sha})" if sha else '')
 os.makedirs('build', exist_ok=True)
 with open('build/version.tex', 'w', encoding='utf-8') as f:
