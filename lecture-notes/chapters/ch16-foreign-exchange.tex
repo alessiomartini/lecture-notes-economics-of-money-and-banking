@@ -140,19 +140,21 @@ matched-book dealer's hands \ts{16}{5}{4:37}.
 \paragraph{The matched-book dealer} has hedged price risk but holds liquidity risk: it borrows short and lends long in the world reserve currency, with dollar
 liabilities that can be withdrawn \ts{16}{6}{0:03}. It expands its book only if it buys spot more cheaply than it sells forward:
 in $F/S$ space it has an upward-sloping bid--ask curve, higher the larger the book; in a crisis the spread also widens a lot \ts{16}{6}{1:08}.
+[With the quotation used in this course, FX per dollar, buying FX spot more cheaply than selling it forward means a \emph{lower} $F/S$: for the curve to slope
+upward the axis must be read as $S/F=(1+R)/(1+R^\ast)$, the ratio of the forward to the spot value of FX.]
 
 \begin{nfigure}
 \begin{tikzpicture}[font=\scriptsize,x=0.82cm,y=1cm]
   \begin{scope}
   \draw[-{Stealth[length=4pt]}] (-0.2,0) -- (6.4,0) node[below left,align=right]{long FX forward\\position};
   \draw[-{Stealth[length=4pt]}] (0,-0.2) -- (0,4.4) node[above]{value of FX (\$ per FX)};
-  \draw[dashed,thmcol] (0,3.2) -- (6.2,3.2) node[above left]{$\E[S_T]$ (expected spot)};
+  \draw[dashed,thmcol] (0,3.2) -- (6.2,3.2) node[above left]{$\E[1/S_T]$ (expected spot)};
   \draw[very thick,defcol] (0,3.1) -- (6,1.1);
   \draw[very thick,intcol] (0,2.8) -- (6,0.8);
   \fill (4,1.77) circle (1.5pt);
   \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}] (4,1.8) -- (4,3.17);
   \node[right,align=left] at (4.05,2.5) {expected\\profit};
-  \node[left] at (4,1.55) {$F$};
+  \node[left] at (4,1.55) {$1/F$};
   \node[align=center] at (3,-1.0) {speculative dealer};
   \end{scope}
   \begin{scope}[xshift=8cm]
@@ -176,7 +178,8 @@ future spot depreciation: a source of volatility. ``If that forecast leaks into 
 
 \paragraph{Where is the outside spread?} Under gold the central bank set the bounds; here nobody seems to. The key is CIP: $F/S=(1+R^\ast)/(1+R)$. If $F/S$ is
 driven up by the matched-book dealer seeking profit, the term rates must move too; holding the US rate $R$ constant, the foreign term rate $R^\ast$ is bid up, an
-upward-sloping curve in interest-rate space \ts{16}{6}{3:39}. The deficit country's central bank cares about
+upward-sloping curve in interest-rate space \ts{16}{6}{3:39}. [With $S$ and $F$ in FX per dollar it is the \emph{speculative} dealer that pushes this way: it takes more
+FX forward only at a lower forward value, i.e.\ a higher $F$, hence a higher $R^\ast$. The matched-book dealer borrows at $R^\ast$ and lends at $R$, and gains from a lower $R^\ast$.] The deficit country's central bank cares about
 those term rates. Central banks set overnight rates, not term rates; the conceptual link between the two is the expectations hypothesis: with no liquidity
 premia, term rates are expected rollovers of overnight rates, so a credible move in the overnight rate moves term rates \ts{16}{6}{5:10}.
 
@@ -239,7 +242,7 @@ The central bank comes in when private dealers are done: prices have moved, and 
 \ts{16}{8}{0:03}. Add the two countries' central banks; for simplicity they deal with each other, not with a third country or the IMF
 \ts{16}{8}{0:50}. The private agent in the deficit country still needs to sell FX for dollars \ts{16}{8}{2:12}:
 \begin{enumerate}
-  \item the deficit central bank borrows term dollars from the surplus central bank at a rate $R^\ast_G$ (``G'' for government, not necessarily a market rate),
+  \item the deficit central bank borrows term dollars from the surplus central bank at a rate $R^\ast_G$ (``G'' for government, not necessarily a market rate; a dollar rate, despite the star),
         and the surplus central bank opens a \$10 spot deposit for it: a swap of IOUs, like all banking \ts{16}{8}{2:33};
   \item the deficit central bank sells the \$10 to its resident for $10S_G$ of FX, at a rate that need not be the market rate (``we like you, you are an important
         industry, or a connected fellow'') \ts{16}{8}{4:46};
@@ -253,7 +256,7 @@ central bank's sterilization is the mirror, an expansionary operation adding an 
 
 \begin{nfigure}
 \begin{taccts}
-\tacct[2.6cm]{Surplus central bank}{$+$\$10 term loan to deficit CB ($R^\ast_G$)\\$-$T-bill (sterilization)}{($+$\$10 spot deposit of deficit CB,\\then transferred; net zero)}\qquad
+\tacct[2.6cm]{Surplus central bank}{$+$\$10 term loan to deficit CB ($R^\ast_G$)\\$-$T-bill (sterilization)}{($+$\$10 spot deposit of deficit CB,\\then transferred, and extinguished\\by the T-bill sale; net zero)}\qquad
 \tacct[2.6cm]{Deficit central bank (net)}{$+$FX $10S_G$ term}{$+$\$10 term borrowing ($R^\ast_G$)}
 \end{taccts}
 \caption{The central bank as FX dealer of last resort, net positions after sterilization \ts{16}{8}{7:18}.}\label{fig:fx-cb}

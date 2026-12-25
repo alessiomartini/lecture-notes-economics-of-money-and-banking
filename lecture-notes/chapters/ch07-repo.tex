@@ -188,7 +188,8 @@ rate). It is offered as collateral for an overnight loan with a haircut of 2\%, 
 \[
   \text{repayment} = L\left(1 + r_{\text{repo}}\,\frac{d}{360}\right),\qquad L = (1-h)\,P ,
 \]
-with $P$ the market value of the collateral, $h$ the haircut, $d$ the number of days (1 overnight, 3 over a weekend, 7 for a week).
+with $P$ the market value of the collateral, $h$ the haircut, $d$ the number of days (1 overnight, 3 over a weekend, 7 for a week). In the example the ``2\%'' is a margin on the money lent, $L=P/1.02$,
+i.e.\ $h=1-1/1.02=1.96\%$.
 \end{keyformulas}
 The conventions (simple, not compound interest; a 360-day year) date ``from time immemorial'': the market prices them in, and overnight they change the result
 only at the fourth decimal, but traders must get them right \ts{7}{6}{6:04}. On a \$1 million bond the overnight interest
@@ -251,7 +252,7 @@ The pattern of the lecture survives: dealers fund mostly overnight and lend rela
 \end{coursenote}
 
 \begin{proposition}[Security dealers are banks]
-Overnight repo to dealers is, for institutional investors, a deposit, even better than one because secured; at \$1.8 trillion it is larger than M1. Dealers,
+Overnight repo to dealers is, for institutional investors, a deposit, even better than one because secured; at \$1.8 trillion it is larger than M1 [of the same order: M1 was about \$2.4 trillion in 2012]. Dealers,
 trading securities for profit, create an enormous volume of monetary assets: the wholesale money supply \ts{7}{7}{7:04}.
 \end{proposition}
 
@@ -388,7 +389,7 @@ Repo & collateralized loan organised as sale and repurchase; fails continue the 
 Balance sheets & follow the money; dealer: reverse repo (asset), repo (liability); the Fed's language is the reverse\\
 Margin & always to the lender of money (hierarchy): haircut $h$, amount lent $L=(1-h)P$\\
 Repo interest & $L\,r\,d/360$, simple interest, 360-day year\\
-Dealers & borrow overnight (repo), lend term (reverse): banks; overnight repo $\approx$ \$1.8 tn, larger than M1\\
+Dealers & borrow overnight (repo), lend term (reverse): banks; overnight repo $\approx$ \$1.8 tn, the same order as M1\\
 Liquidity spiral & haircuts up $\Rightarrow$ funding gap $\Rightarrow$ fire sales $\Rightarrow$ prices down, haircuts up\\
 Fed & open market operations = repos/reverse repos with primary dealers\\
 Spreads & normal: repo $<$ FF $<$ LIBOR (repo as Bagehot's market rate below bank rate); repo $>$ FF signals funding stress\\

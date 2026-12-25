@@ -46,6 +46,7 @@
 - Keep the pace (2026-10-15): `recall` box added to the preamble; applied to ch16 (recap of the gold-standard diagrams). Checked all 22 chapters: exercises are short (no pseudo-exam appendix needed) and the text rarely restates earlier lectures. Add RECALL boxes when new chapters recap old ones.
 
 ## Log
+- 2026-12-25: content review of all 22 chapters (T-accounts, parity conditions, swaps, CDS, numbers); every finding checked before correcting.
 - 2026-12-22: layout back to A4, one column: no right column, examples/proofs inline, course notes (grey) and history (brown) as real PDF comments (margin icon, text in popup); scroll build dropped; abstract says how the notes were made.
 - 2026-11-29: tools/whisper*.py imports decode/transcribe from yt-transcripts/whisper_core.py; checked on a 30 s clip (distil-large-v3): output identical to the old script.
 - 2026-11-29: tools/transcripts.py imports the shared core from the private repo yt-transcripts (clone it next to this repo); regenerated outputs byte-identical.

@@ -217,7 +217,7 @@ stands between AA (short a swap) and BBB (long a swap), doing a swap with each, 
 \begin{nfigure}
 \begin{taccts}
 \tacct[1.9cm]{AA}{}{Short swap}\quad
-\tacct[1.9cm]{Swap dealer (investment bank)}{Swap with BBB (bid)}{Swap with AA (ask)}\quad
+\tacct[1.9cm]{Swap dealer (investment bank)}{Swap with AA (bid)}{Swap with BBB (ask)}\quad
 \tacct[1.9cm]{BBB}{Long swap}{}
 \end{taccts}
 \caption{The swap dealer's matched book \ts{19}{6}{1:24}.}\label{fig:irs-dealer}
@@ -248,9 +248,9 @@ FRAs until it finds the opposite customer: a leveraged buyout firm (LBO) with a 
 
 \begin{nfigure}
 \begin{taccts}
-\tacct[2.2cm]{AA bank}{(3-month LIBOR loan to Morgan)}{1-year deposit\\(1-year loan from Morgan, 4.44)}\quad
-\tacct[2.2cm]{J.P.~Morgan (dealer)}{(1-year, 4.44, to AA bank)\\(3-month LIBOR to LBO)}{(3-month LIBOR from AA bank)\\(1-year, 4.47, from LBO)}\quad
-\tacct[2.2cm]{LBO}{(1-year, 4.47, to Morgan)}{3-month bank loan\\(3-month LIBOR from Morgan)}
+\tacct[2.2cm]{AA bank}{(1-year loan to Morgan, 4.44)}{1-year deposit\\(3-month LIBOR loan from Morgan)}\quad
+\tacct[2.2cm]{J.P.~Morgan (dealer)}{(3-month LIBOR to AA bank)\\(1-year, 4.47, to LBO)}{(1-year, 4.44, from AA bank)\\(3-month LIBOR from LBO)}\quad
+\tacct[2.2cm]{LBO}{(3-month LIBOR to Morgan)}{3-month bank loan\\(1-year, 4.47, from Morgan)}
 \end{taccts}
 \caption{A money market swap as notional parallel loans: Morgan receives 4.47 and pays 4.44, the LIBOR legs net out \ts{19}{7}{4:25}.}\label{fig:irs-mm}
 \end{nfigure}
