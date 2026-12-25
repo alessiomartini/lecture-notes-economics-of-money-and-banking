@@ -73,7 +73,7 @@ March 2010, assets as positive numbers and liabilities as negative ones, with tw
   \item \textbf{Interest rates.} The crisis began in August 2007, and the Fed first lowered its rate from 5\% to 2\% in steps,
         trying to make the system more elastic \ts{3}{1}{2:33}. It was not enough: Bear Stearns failed \ts{3}{1}{2:53}.
   \item \textbf{Changing the composition of assets.} Before the crisis the Fed held essentially Treasury bills, against currency
-        \ts{3}{1}{3:13}. After Bear Stearns it sold about half of its bills and lent the proceeds directly to banks and
+        \ts{3}{1}{3:13} [Treasury securities: bills were only about a third of them, the rest notes and bonds]. After Bear Stearns it sold about half of its bills and lent the proceeds directly to banks and
         broker-dealers to support financial markets; liabilities did not change \ts{3}{1}{3:34}.
   \item \textbf{Expanding both sides.} After Lehman and AIG this was not enough either, and the Fed expanded its own liabilities:
         the balance sheet roughly doubled in a few weeks \ts{3}{1}{3:54}. First came short-term loans, to domestic
@@ -91,8 +91,8 @@ March 2010, assets as positive numbers and liabilities as negative ones, with tw
   \node[left] at (0,5) {assets}; \node[left] at (0,-5) {liabilities};
   % assets
   \fill[defcol!45] (0,0) -- (0,3.6) -- (5,3.6) -- (6,1.8) -- (14,1.8) -- (14,0) -- cycle;
-  \fill[fincol!45] (5,3.6) -- (6,1.8) -- (8,1.8) -- (9,1.8) -- (8.5,5.5) -- (7,5.8) -- cycle;
-  \fill[cscol!45] (7,5.8) -- (8.5,5.5) -- (9,4) -- (14,6) -- (14,1.8) -- (9,1.8) -- (8,1.8) -- cycle;
+  \fill[fincol!45] (5,3.6) -- (6,1.8) -- (8,1.8) -- (9,1.8) -- (8.5,5.5) -- (7.4,5.8) -- (7,3.6) -- cycle;
+  \fill[cscol!45] (7.4,5.8) -- (8.5,5.5) -- (9,4) -- (14,6) -- (14,1.8) -- (9,1.8) -- (8,1.8) -- cycle;
   % liabilities
   \fill[defcol!25] (0,0) -- (0,-3.6) -- (14,-4.2) -- (14,0) -- cycle;
   \fill[thmcol!30] (6.5,-3.7) -- (7.2,-6.2) -- (14,-6.0) -- (14,-4.2) -- cycle;
@@ -114,7 +114,7 @@ then mortgage-backed securities, against reserves).}\label{fig:st-fedbs}
 In class Mehrling calls the expansion after Lehman ``QE1'' and the purchases of mortgage-backed securities ``QE2''
 \ts{3}{1}{4:14}. In the usual numbering the first program of large-scale asset purchases (QE1, from
 November 2008, extended in March 2009) included the MBS purchases, about \$1.25 trillion by March 2010; QE2 (November
-2010) was \$600 billion of long-term Treasuries; QE3, announced on 13 September 2012, the day after this lecture's FOMC
+2010) was \$600 billion of long-term Treasuries; QE3, announced on 13 September 2012 at the end of the two-day FOMC
 meeting, was open-ended MBS purchases of \$40 billion a month. Mehrling also says ``March of 07'' for Bear Stearns, which
 failed in March 2008.
 \end{coursenote}\begin{aside}[Why ``QE1'']
@@ -197,7 +197,7 @@ chapters contain a table of the reserves of national banks before the Fed, in th
 \begin{enumerate}
   \item \textbf{Central reserve cities}: New York, Chicago, St.~Louis, required to hold 25\% of their deposits in ``lawful money''
         (currency, or gold) \ts{3}{3}{0:50}. Deposits in the table: \$825 million in New York, \$262 million in
-        Chicago, \$116 million in St.~Louis; New York held \$218 million of lawful money, 26.8\% \ts{3}{3}{1:52}. To some extent
+        Chicago, \$116 million in St.~Louis; New York held \$221 million of lawful money, 26.8\% \ts{3}{3}{1:52}. To some extent
         the central bank of the US was the collection of New York banks, ``J.~P.~Morgan and his buddies'', which also faced
         Europe in international transactions \ts{3}{3}{1:11}.
   \item \textbf{Other reserve cities} (Boston, San Francisco, Kansas City, \dots): also 25\%, but partly held as deposits in New
@@ -325,7 +325,7 @@ Mehrling's notes add three points:
 \begin{coursenote}[Numbers]
 In class: \$400 million authorized, ``almost 400 million'' issued, falling to ``50 cents on the dollar'' \ts{3}{5}{0:50}.
 Historically the three Legal Tender Acts (25 February 1862, 11 July 1862, 3 March 1863) authorized \$450 million, of which about
-\$431 million were outstanding at the peak (1864), and the greenback reached its low in July 1864, at about 35 cents in gold
+\$431 million were outstanding in mid-1864, and the greenback reached its low in July 1864, at about 35 cents in gold
 (Mitchell, 1903).
 \end{coursenote}\begin{aside}[Wesley Clair Mitchell]
 In these passages Young draws on his close friend Wesley Clair Mitchell, author of \emph{A History of the Greenbacks} (1903),
@@ -400,7 +400,7 @@ harvest time farmers withdrew notes to move the crops; Young mentions \$50 milli
   \item farmers withdraw \$50 million in cash from country banks;
   \item country banks replenish their cash by drawing \$50 million on their deposits in New York;
   \item New York banks held total reserves of \$221 million: they lose 25\% of them and fall far below the required 25\%
-        \ts{3}{7}{1:30};
+        \ts{3}{7}{1:30} [more exactly $50/221=23\%$; the ratio falls from $26.8\%$ to $171/775=22\%$];
   \item to rebuild reserves they call in their \emph{call loans} to stock-market speculators: in slack seasons they had lent idle
         reserves overnight to brokers, and at harvest they want the money back \ts{3}{7}{3:09};
   \item the speculators sell what they bought: stock prices fall, interest rates rise \ts{3}{7}{3:50};
@@ -422,7 +422,7 @@ the reference on the pattern described here \mn{3}{5}.
 
 \begin{taccts}
 \tacct[2.4cm]{Country banks}{$-$Deposits in NY 50}{$-$Deposits 50}\quad
-\tacct[2.4cm]{New York banks}{$-$Reserves 50\\later: $-$Call loans}{$-$Deposits of country banks 50}
+\tacct[2.4cm]{New York banks}{$-$Reserves 50\\later: $-$Call loans\\\phantom{later: }$+$Reserves}{$-$Deposits of country banks 50}
 \end{taccts}
 
 \begin{definition}[New concepts: call loan, clearinghouse]
@@ -494,7 +494,7 @@ supply of currency and of reserves must fluctuate too, backed by loans to Main S
 Act says the assets of the Reserve Banks are to be these discounts; that is how Wilson sold it \ts{3}{8}{6:08}.
 
 \subsection{The reality}
-The Fed's balance sheet before the 2007 crisis held hardly any loans to Main Street: its main asset was Treasury bills \ts{3}{9}{0:08}.
+The Fed's balance sheet before the 2007 crisis held hardly any loans to Main Street: its main asset was Treasury bills \ts{3}{9}{0:08} [more exactly Treasury securities, mostly notes and bonds].
 This was true almost from the start, because the US went to war soon after the Fed was created, and at the end of the war the Reserve
 Banks, and the member banks too, were ``stuffed full of Treasury bills'' \ts{3}{9}{0:28}. In the war the Fed served as prime dealer for
 distributing government bonds, taking onto its balance sheet whatever banks and private bondholders would not absorb; after it, instead of the

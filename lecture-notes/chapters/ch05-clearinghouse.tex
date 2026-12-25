@@ -104,7 +104,7 @@ candidates \mn{5}{1}:
 \begin{enumerate}
   \item deposits, which counts only the positive balances;
   \item deposits minus overdrafts;
-  \item deposits minus credit limits (the unused borrowing power counts as means of payment too).
+  \item deposits minus credit limits [with the limits counted as negative balances, i.e.\ deposits plus unused borrowing power, which counts as means of payment too].
 \end{enumerate}
 This ambiguity led Fischer Black to propose not trying to measure money at all, in ``Banking in a World without Money'' (lecture~\ref{ch:threeviews})
 \mn{5}{2}.
@@ -116,14 +116,14 @@ than he has (one ``draws over'' the balance). It is an asset of the bank.
 \end{definition}
 
 \begin{exercise}[The payment matrix]
-In the credit one-big-bank, $\alpha$ and $\beta$ have deposits of 50 each, $\gamma$ and $\lambda$ overdrafts of 30 each. Compute the size of the balance sheet
+In the credit one-big-bank, $\alpha$ and $\beta$ have deposits of 50 each, $\gamma$ and $\lambda$ overdrafts of 50 each. Compute the size of the balance sheet
 after each of the following payments, applied in sequence: $\gamma$ pays $\alpha$ 20; $\alpha$ pays $\lambda$ 40; $\lambda$ pays $\gamma$ 10.
 \end{exercise}
 
 % ------------------------------------------------------------------
 \section{Many banks}\label{sec:ch-many}
 
-There is no one big bank. In the United States there are thousands of banks, fewer than the six or seven thousand of Young's time, some very
+There is no one big bank. In the United States there are thousands of banks, fewer than the six or seven thousand of Young's time [the national banks only: with the state banks there were nearly 30,000 in the early 1920s], some very
 big (Citibank, Bank of America), many small or regional; in some countries, such as the UK or Canada, there are a handful of big banks
 \ts{5}{3}{0:07}. The problem is how to knit them into one country-wide system in which anybody can pay anybody
 \ts{5}{3}{0:48}.
@@ -263,8 +263,8 @@ those in net surplus; then they go home \ts{5}{7}{3:42}.
 
 \begin{intuition}[Bilateral versus multilateral netting]
 With $n$ banks and gross obligations $x_{ij}$ (from $i$ to $j$), bilateral netting settles $|x_{ij}-x_{ji}|$ for each pair, while multilateral
-netting settles only each bank's net position $\sum_j(x_{ij}-x_{ji})$. The sum of the multilateral nets is never larger than the sum of the
-bilateral ones (triangle inequality), and is usually much smaller: a ring of payments $A\to B\to C\to A$ of equal size nets to zero.
+netting settles only each bank's net position $\sum_j(x_{ij}-x_{ji})$. The total paid under multilateral netting (the sum of the positive net positions) is never larger than the total paid under
+bilateral netting (triangle inequality), and is usually much smaller: a ring of payments $A\to B\to C\to A$ of equal size nets to zero.
 \end{intuition}
 
 ``There is a credit expansion during the day that creates elasticity, and then there's a settlement at the end of the day'': elasticity and

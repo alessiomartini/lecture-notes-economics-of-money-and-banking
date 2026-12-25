@@ -128,8 +128,8 @@ during the day and settles at the end of the day on Fedwire \ts{6}{4}{4:57}. Eve
 A can owe CHIPS while B is owed by CHIPS \ts{6}{4}{6:05}:
 \begin{taccts}
 \tacct[2.2cm]{CHIPS}{Due from A}{Due to B}\quad
-\tacct[2.2cm]{Bank A}{}{Due to CHIPS}\quad
-\tacct[2.2cm]{Bank B}{Due from CHIPS}{}
+\tacct[2.2cm]{Bank A}{}{$-$Deposits\\$+$Due to CHIPS}\quad
+\tacct[2.2cm]{Bank B}{$+$Due from CHIPS}{$+$Deposits}
 \end{taccts}
 Two layers of intraday credit expansion, a public one on the Fed's balance sheet and a private one on CHIPS's \ts{6}{4}{6:05}. If A fails, all members of CHIPS
 are supposed to pay B: B holds an obligation of the clearinghouse, better than one of A, though not as good as one of the Fed \ts{6}{4}{7:28}.
@@ -302,7 +302,7 @@ hat on something, hang it on the average effective funds rate over the settlemen
 
 \begin{definition}[New concepts: target rate, effective rate]
 The \emph{Fed funds target} is the rate (since 2008 a range) that the Federal Open Market Committee (FOMC) aims at; the \emph{effective} Fed funds rate is the
-volume-weighted average of the rates actually paid in the market on a given day.
+volume-weighted average (since 2016 the volume-weighted median) of the rates actually paid in the market on a given day.
 \end{definition}
 
 % ------------------------------------------------------------------
