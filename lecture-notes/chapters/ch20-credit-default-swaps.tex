@@ -101,7 +101,7 @@ construction \ts{20}{4}{0:56}:
   \item start from a risky corporate bond;
   \item add (in brackets: notional) a long Treasury bond and a short position in the same corporate bond, of the same maturity: the net exposure is now a
         Treasury bond. The pair is the CDS: it carves off the credit risk, the 530 bp;
-  \item add a short Treasury bond and a long Treasury bill: the net exposure is a Treasury bill. This pair, long fixed and short floating, is an interest rate swap.
+  \item add a short Treasury bond and a long Treasury bill: the net exposure is a Treasury bill. This pair, short fixed and long floating, is an interest rate swap (long the swap).
 \end{enumerate}
 
 \begin{nfigure}
@@ -176,7 +176,7 @@ The notes call the protection seller's IOU a \emph{mirror bond}: it promises LIB
 LIBOR, and face value on default. On default the buyer recovers $F$ in full: $P_5$ from the bond, $F-P_5$ from the swap. $U$ is the premium that makes the two IOUs equal in value at inception; but
 since any change in the spread $S$ moves its value, ``CDS is not so much insurance against eventual default as it is insurance against change in the credit spread'' \mn{20}{3}\mn{20}{4}. Pooling
 CDS reduces idiosyncratic risk (the less correlated, the better), letting sellers charge less: a flourishing swap market should lower the price of credit risk overall, ``and that is exactly what
-happened''; for subprime the index used for hedging was ABX, the index of top-tranche mortgage CDOs \mn{20}{1}\mn{20}{4}\mn{20}{5}.
+happened''; for subprime the index used for hedging was ABX, the index of top-tranche mortgage CDOs [more exactly, of CDS on tranches of subprime mortgage-backed securities] \mn{20}{1}\mn{20}{4}\mn{20}{5}.
 
 \paragraph{Not just insurance.} A CDS is a promise to pay a fixed premium for its life, but its value fluctuates, inversely to the bond, whenever the warranted
 discount rate changes; so CDS are used not only as insurance against default but as a way to get exposure to credit risk, traded and reversed like any liquid
@@ -295,7 +295,7 @@ time AIG failed \ts{20}{9}{1:16}\mn{20}{6}.}\label{fig:cds-aig}
 \begin{intuition}[Liquidity kills you quick]
 AIG thought it was insuring against defaults that would never happen; but you can go bankrupt without any default if the CDS fluctuate in value and you must pay
 margin. The contractual promise to post collateral killed AIG; monoline insurers that wrote CDS without margin saw the marks go against them but paid nothing.
-``Insolvency you can survive for a long time\ldots{} but liquidity kills you quick'': AIG, the anchor of the system, fell two or three days after Lehman in September
+``Insolvency you can survive for a long time\ldots{} but liquidity kills you quick'': AIG, the anchor of the system, fell two or three days after Lehman [the day after: 15 and 16 September] in September
 2008, and the system went into free fall \ts{20}{9}{2:40}.
 \end{intuition}
 
@@ -322,7 +322,8 @@ This supports the notes' point that the counterparties already held most of the 
 \begin{intuition}[Was Goldman paid at par by the government?]
 The notes correct ``a lot of loose talk'' \mn{20}{6}: since the CDS were marked to market, Goldman already held the collateral, it had already been paid. When AIG could not meet further collateral
 calls the government took over, lending \$85 billion; that money was used to acquire the referenced securities at liquidation value to end the swaps. In the algebra of the pricing example, AIG had
-already paid $F-P_5$; the government lent AIG $P_5$ to buy the bonds, which went onto the Fed's balance sheet as Maiden Lane II and III.
+already paid $F-P_5$; the government lent AIG $P_5$ to buy the bonds, which went onto the Fed's balance sheet as Maiden Lane II and III
+[the CDOs behind the CDS went to Maiden Lane III, funded by a separate New York Fed loan; Maiden Lane II took mortgage securities from AIG's securities-lending programme].
 \end{intuition}
 
 \paragraph{Should the government have clawed it back?} Neil Barofsky (SIGTARP), whose book is on the final-exam reading, wrote a report on AIG: Goldman and, even bigger,
