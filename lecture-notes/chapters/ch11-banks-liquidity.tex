@@ -252,22 +252,22 @@ forecasting the need for reserves \ts{11}{6}{5:34}.
 \begin{tikzpicture}[font=\scriptsize,x=1cm,y=1cm]
   \begin{scope}
     \node[font=\small\bfseries] at (0,4.3) {before the crisis};
-    \draw[-{Stealth[length=3pt]}] (-2.6,0) -- (2.8,0) node[right]{reserves};
+    \draw[-{Stealth[length=3pt]}] (-2.6,0) -- (2.8,0) node[below left]{settlement risk};
     \draw[-{Stealth[length=3pt]}] (-2.4,-0.1) -- (-2.4,4) node[above]{rate};
     \draw[thick,thmcol] (-2.4,3.4) -- (2.5,3.4) node[right]{discount rate};
     \draw[thick,thmcol] (-2.4,0.15) -- (2.5,0.15) node[right]{0 (reserves)};
-    \draw[thick,defcol] (-2,2.9) -- (2,1.4);
+    \draw[thick,defcol] (-2,1.4) -- (2,2.9);
     \draw[dashed,keycol] (-2.4,2.15) -- (2.5,2.15) node[right]{target};
     \fill[keycol] (0,2.15) circle (2pt);
   \end{scope}
   \begin{scope}[xshift=7cm]
     \node[font=\small\bfseries] at (0,4.3) {2012};
-    \draw[-{Stealth[length=3pt]}] (-2.6,0) -- (2.8,0) node[right]{reserves};
+    \draw[-{Stealth[length=3pt]}] (-2.6,0) -- (2.8,0) node[below left]{settlement risk};
     \draw[-{Stealth[length=3pt]}] (-2.4,-0.1) -- (-2.4,4) node[above]{rate};
     \draw[thick,thmcol] (-2.4,2.0) -- (2.5,2.0) node[right]{0.75\% discount};
     \draw[thick,thmcol] (-2.4,0.8) -- (2.5,0.8) node[right]{0.25\% IOER};
-    \draw[thick,defcol] (-2,1.8) -- (-0.8,0.83) -- (2.2,0.83);
-    \fill[keycol] (2.2,0.8) circle (2pt) node[above]{\$1 tn};
+    \draw[thick,defcol] (-2.2,0.8) -- (0.8,1.8);
+    \fill[keycol] (-2.2,0.8) circle (2pt) node[below right]{\$1 tn of excess reserves};
   \end{scope}
 \end{tikzpicture}
 \caption{The Fed's outside spread in the Fed funds market \ts{11}{6}{2:09}: before the crisis a wide spread with the rate stabilised at the target
